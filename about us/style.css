@@ -1,0 +1,1431 @@
+/* ============================================================
+   BASE — original styles preserved exactly
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* PAGE LOAD */
+body {
+    animation: fadeInPage 1s ease-in-out;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+img {
+    transition: transform 0.5s ease;
+}
+img:hover {
+    transform: scale(1.05);
+}
+
+body {
+    background: linear-gradient(120deg, #000000, #000000, #0013FF);
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    transition: all 0.3s ease;
+}
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(17, 183, 252, 0.6);
+}
+
+
+/* ============================================================
+   HEADER — original layout preserved
+   ============================================================ */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background: #050814;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Navbar */
+.navbar {
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+    padding: 10px;
+    border-radius: 40px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 0, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.menu a {
+    text-decoration: none;
+    color: #aaa;
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: 0.3s;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.menu a:hover { color: #fff; }
+.menu .active {
+    background: #e6e6e6;
+    color: #000;
+    font-weight: 500;
+}
+
+/* FIX 1 — Contact button: dark black filled pill + 6-dot grid */
+.contact-wrap {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #111111;
+    border: 1px solid #2a2a2a;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.contact-btn:hover {
+    background: #1a1a1a;
+    transform: none;
+    box-shadow: none;
+}
+
+.contact-dots-icon {
+    width: 20px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+/* Hamburger — hidden on desktop */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 1100;
+}
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ============================================================
+   HERO — original sizing preserved
+   ============================================================ */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    background-image: url('img7.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 80px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.hero p {
+    max-width: 500px;
+    color: #d2d2d2;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* FIX 2 — "View Our Works": transparent outlined pill + blue dot */
+.btn-view {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-view:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    transform: scale(1.03);
+    box-shadow: none;
+}
+
+.btn-view-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+/* FIX 2 — "Connect Us": white pill + black circle with white arrow */
+.btn-connect {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: none;
+    color: #000;
+    padding: 8px 8px 8px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-connect:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+.btn-connect-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.btn-connect-circle svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* FIX 3 — Scroll indicator on right edge */
+.scroll-indicator {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.6));
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; height: 60px; }
+    50% { opacity: 1; height: 90px; }
+}
+
+.scroll-text {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.5);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   WHO WE ARE — original padding preserved
+   ============================================================ */
+.about {
+    padding: 120px 80px;
+    background: linear-gradient(120deg, #000000,#000000,#0013FF);
+}
+
+/* Subtitle — grey text, blue dot */
+.subtitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cfcfcf;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+}
+
+.subtitle-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3f82ff;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+/* Two-column top: subtitle left, paragraph right */
+.about-top {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-bottom: 80px;
+}
+
+.about-left {
+    padding-top: 4px;
+}
+
+.about-right h2 {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #bdbdbd;
+    max-width: 720px;
+}
+
+.about-right h2 .highlight {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Stats row */
+.stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 50px 0;
+    gap: 0;
+    flex-wrap: nowrap;
+}
+
+.stat {
+    flex: 1;
+    text-align: left;
+    padding: 0 50px;
+}
+.stat:first-child { padding-left: 0; }
+.stat:last-child  { padding-right: 0; }
+
+.stat h3 {
+    font-size: 56px;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.stat p {
+    color: #8a8a8a;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 220px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+
+
+/* ============================================================
+   MISSION / VISION — original layout: image left, text right
+   ============================================================ */
+.mission {
+    display: flex;
+    gap: 80px;
+    padding: 120px 100px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: radial-gradient(circle at top left, #000000,#000000,#0013FF);
+    color: #fff;
+}
+
+/* IMAGE CONTAINER (adds glowing border effect) */
+.mission-img {
+    position: relative;
+    padding: 4px;
+    border-radius: 20px;
+    
+}
+
+.mission-img img {
+    width: 420px;
+    max-width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    height: 460px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.mission-img:hover img {
+    transform: scale(1.03);
+}
+
+/* TEXT SIDE */
+.mission-text {
+    max-width: 520px;
+}
+
+.mission-text h2 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* BLOCKS */
+.mission-block {
+    padding: 18px 0;
+}
+
+.mission-block h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.mission-block p {
+    color: #9ca3af;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* DIVIDER */
+.mission-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 10px 0;
+}
+
+
+/* ============================================================
+   APPROACH — UPDATED (matches reference tiles)
+   ============================================================ */
+
+.approach {
+    padding: 100px 40px;
+    text-align: center;
+}
+ 
+.approach h1 {
+    font-size: 48px;
+    margin-bottom: 60px;
+}
+ 
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: nowrap;
+}
+ 
+/* TILE — dark bg + dot-grid texture + centered icon + text below */
+.card {
+    width: 260px;
+    height: auto;
+    min-height: 220px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 24px 32px;
+    background: #FFFFFF;
+background: linear-gradient(270deg, #00000B 0%, rgba(0, 0, 11, 0) 100%);
+    background: radial-gradient(circle at center, #0a0f1e, #000);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: 0.4s;
+    text-align: center;
+}
+ 
+
+
+.approach .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("img8.png"); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.25;
+
+    pointer-events: none;
+}
+ 
+/* DARK BLUE glow on hover */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(37, 99, 235, 0.25), transparent 70%);
+    opacity: 0;
+    transition: 0.4s;
+    pointer-events: none;
+}
+ 
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 40px rgba(37, 99, 235, 0.4);
+    border-color: rgba(37, 99, 235, 0.3);
+}
+ 
+.card:hover::after {
+    opacity: 1;
+}
+ 
+/* ICON BOX */
+.icon-box {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(180deg, #1d4ed8, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.7);
+    z-index: 2;
+    transition: 0.4s;
+    flex-shrink: 0;
+    margin-bottom: 20px;
+}
+ 
+.icon-box svg {
+
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+ 
+.card:hover .icon-box {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(37, 99, 235, 1);
+}
+ 
+/* TEXT */
+.card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+    z-index: 2;
+    position: relative;
+}
+ 
+.card p {
+    font-size: 13px;
+    color: #7a8394;
+    line-height: 1.6;
+    z-index: 2;
+    position: relative;
+}
+
+/* ============================================================
+   WHY CHOOSE US — original sizing + FIX 7 (card-blue)
+   ============================================================ */
+.why {
+    background: linear-gradient(120deg, #000000,#000000,#0013FF);
+    padding: 60px;
+    text-align: center;
+    
+}
+
+.why h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.why-cards {
+    flex-wrap: wrap;
+}
+
+.why-cards .card {
+    width: 300px;
+    height: 350px;
+    padding: 0;
+}
+
+.card-dark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.card-dark:hover img { transform: scale(1.05); }
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.overlay h3 { font-size: 18px; }
+.overlay p  { font-size: 13px; color: #ddd; }
+
+/* FIX 7 — Card blue: clean gradient, white circle badge centered */
+.card-blue {
+    background: linear-gradient(180deg, #2979FF 0%, #00B0FF 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.blue-badge-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.card-blue .center {
+    padding: 0 20px;
+    text-align: center;
+}
+.card-blue .center h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #fff;
+}
+.card-blue .center p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.6;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #1e2cff;
+    padding: 8px 12px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 10;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ============================================================
+   HERO 2 — ADVANTAGE SECTION (global, not inside media query)
+   ============================================================ */
+.hero2 {
+    background-color: #1600e8;
+    padding: 80px 60px;
+    color: white;
+}
+
+.hero2-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero2-text {
+    flex: 1;
+    max-width: 520px;
+}
+
+.hero2-text h1 {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 18px 0;
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.hero2-text h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+    margin: 0 0 22px 0;
+    opacity: 0.95;
+    letter-spacing: 0.3px;
+}
+
+.hero2-text p {
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+.hero2-image {
+    flex: 1;
+    max-width: 460px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.hero2-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* WHY SECTION */
+.why {
+    background: linear-gradient(120deg, );
+  padding: 60px;
+  text-align: center;
+}
+
+.why h2 {
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card {
+  position: relative;
+  width: 300px;
+  height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Dark Cards */
+.card-dark img {
+width: 432px;
+height: 472px;
+top: 3589px;
+left: 60px;
+border-radius: 30px;
+opacity: 1;
+display: block;
+image-resolution: inherit;
+
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.overlay h3 {
+  font-size: 18px;
+}
+
+.overlay p {
+  font-size: 13px;
+  color: #ddd;
+}
+
+/* Blue Card */
+.card-blue {
+background: linear-gradient(180deg, #0013FF 0%, #11B9FC 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-blue .center {
+  padding: 20px;
+}
+
+.card-blue h3 {
+  margin-bottom: 10px;
+}
+
+/* BADGES */
+.badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #1e2cff;
+  padding: 8px 12px;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.badge.white {
+  background: #fff;
+  color: #000;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+
+/* ============================================================
+   CTA — original styles + FIX 8 (button colors)
+   ============================================================ */
+.cta {
+    margin: 80px;
+    padding: 80px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(90deg, #0013FF 0%, #11B7FC 100%);
+}
+
+.cta h2 {
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.cta p {
+    margin: 20px auto;
+    max-width: 600px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+/* FIX 8 — "Get a Quote": cyan filled */
+.cta-btn-primary {
+    background: #11B7FC;
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cta-btn-primary:hover { background: #0ca8ed; transform: scale(1.05); }
+
+/* FIX 8 — "Contact Us": transparent white outlined */
+.cta-btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    padding: 14px 30px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.cta-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    transform: scale(1.05);
+}
+
+
+/* ============================================================
+   FOOTER — original grid + FIX 9
+   ============================================================ */
+.footer {
+    padding: 60px 80px 30px;
+    background: #040610;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+    align-items: start;
+}
+
+.footer-brand img {
+    width: 240px;
+    height: 160px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* FIX 9 — dot before "Stay connected" */
+.footer-stay {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.footer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #aaa;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+/* FIX 9 — underlined email */
+.footer-email {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-nav h4,
+.footer-social h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+    margin-bottom: 18px;
+}
+
+.footer-nav ul,
+.footer-social ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-nav ul li,
+.footer-social ul li {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.25s;
+}
+.footer-nav ul li:first-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.footer-nav ul li:hover,
+.footer-social ul li:hover { color: #aaa; }
+
+/* Bottom bar */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+    margin-bottom: 10px;
+}
+
+.copyright {
+    color: #555;
+    font-size: 12px;
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.footer-legal a {
+    color: #555;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.25s;
+}
+.footer-legal a:hover { color: #aaa; }
+
+/* Up-arrow scroll-to-top */
+.scroll-top-btn {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.25s;
+}
+.scroll-top-btn:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: none;
+    box-shadow: none;
+}
+.scroll-top-btn svg { width: 16px; height: 16px; }
+
+/* Big watermark logo */
+.footer-logo-big {
+    text-align: center;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.footer-logo-big span {
+    font-size: clamp(70px, 13vw, 180px);
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.035);
+    letter-spacing: 0.04em;
+    display: block;
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+
+/* ============================================================
+   RESPONSIVE — LARGE TABLET max-width: 1200px
+   ============================================================ */
+@media (max-width: 1200px) {
+    .hero2-container { gap: 40px; }
+    .hero2-text { max-width: 460px; }
+    .hero2-image { max-width: 400px; }
+
+    .why-cards .card { width: 280px; }
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET max-width: 1024px
+   ============================================================ */
+@media (max-width: 1024px) {
+    /* HEADER */
+    .header { padding: 16px 30px; }
+    .menu a { padding: 8px 13px; font-size: 12px; }
+
+    /* HERO */
+    .hero h1 { font-size: 60px; }
+
+    /* ABOUT */
+    .about { padding: 80px 40px; }
+    .about-top { grid-template-columns: 180px 1fr; gap: 40px; }
+    .about-right h2 { font-size: 26px; }
+    .stat h3 { font-size: 40px; }
+    .stat { padding: 0 24px; }
+    .stat:first-child { padding-left: 0; }
+
+    /* MISSION */
+    .mission { padding: 80px 40px; gap: 40px; }
+    .mission-img img { width: 300px; height: 360px; }
+    .mission-text { max-width: 420px; }
+    .mission-text h2 { font-size: 32px; }
+
+    /* APPROACH */
+    .approach { padding: 60px 30px; }
+    .approach h1 { font-size: 38px; }
+    .cards { flex-wrap: wrap; justify-content: center; }
+    .card { width: 220px; }
+
+    /* HERO 2 */
+    .hero2 { padding: 60px 40px; }
+    .hero2-container { gap: 40px; }
+    .hero2-text h1 { font-size: 2.4rem; }
+    .hero2-image { max-width: 380px; }
+
+    /* WHY */
+    .why { padding: 60px 40px; }
+    .why-cards .card { width: 260px; height: 300px; }
+
+    /* CTA */
+    .cta { margin: 50px 40px; padding: 60px 40px; }
+    .cta h2 { font-size: 28px; }
+
+    /* FOOTER */
+    .footer { padding: 50px 40px 24px; }
+    .footer-grid { gap: 30px; }
+    .footer-nav ul li, .footer-social ul li { font-size: 17px; }
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET PORTRAIT max-width: 860px
+   ============================================================ */
+@media (max-width: 860px) {
+    /* ABOUT — stack the two-column grid */
+    .about-top {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 50px;
+    }
+
+    /* MISSION — stack image above text */
+    .mission {
+        flex-direction: column;
+        padding: 70px 40px;
+        gap: 36px;
+    }
+    .mission-img img { width: 100%; max-width: 480px; height: 300px; margin: 0 auto; display: block; }
+    .mission-text { max-width: 100%; }
+
+    /* APPROACH cards wrap to 2 per row */
+    .cards { flex-wrap: wrap; justify-content: center; }
+    .card { width: calc(50% - 16px); min-width: 200px; }
+
+    /* HERO 2 — stack */
+    .hero2-container { flex-direction: column; gap: 36px; }
+    .hero2-text { max-width: 100%; }
+    .hero2-image { max-width: 100%; width: 100%; }
+
+    /* WHY cards */
+    .why-cards { justify-content: center; }
+    .why-cards .card { width: 240px; height: 280px; }
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE max-width: 768px
+   ============================================================ */
+@media (max-width: 768px) {
+    /* HEADER */
+    .header { padding: 14px 20px; }
+    .logo img { height: 30px; }
+    .desktop-only { display: none !important; }
+    .hamburger { display: flex; }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 300px;
+        height: 100vh;
+        background: #050814;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.35s ease;
+        z-index: 999;
+        box-shadow: -4px 0 30px rgba(0, 0, 255, 0.2);
+        margin: 0;
+    }
+    .navbar.open { right: 0; }
+
+    .menu {
+        flex-direction: column;
+        gap: 8px;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+    }
+    .menu a {
+        padding: 14px 24px;
+        font-size: 15px;
+        border-radius: 10px;
+        width: 200px;
+        text-align: center;
+    }
+
+    /* HERO */
+    .hero {
+        height: auto;
+        min-height: 100svh;
+        padding: 100px 24px 60px;
+        background-position: right center;
+    }
+    .hero h1 { font-size: 40px; }
+    .hero p  { font-size: 13px; max-width: 100%; }
+    .hero-buttons { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .btn-view { width: 100%; max-width: 280px; justify-content: space-between; }
+    .scroll-indicator { display: none; }
+
+    /* ABOUT */
+    .about { padding: 60px 24px; }
+    .about-top { grid-template-columns: 1fr; gap: 14px; margin-bottom: 40px; }
+    .about-right h2 { font-size: 20px; line-height: 1.6; }
+    .stats { flex-direction: column; padding: 30px 0; }
+    .stat { padding: 20px 0 !important; border-bottom: 1px solid rgba(255,255,255,0.1); min-width: unset; }
+    .stat:last-child { border-bottom: none; }
+    .stat-divider { display: none; }
+    .stat h3 { font-size: 40px; }
+
+    /* MISSION */
+    .mission { flex-direction: column; padding: 60px 24px; gap: 30px; }
+    .mission-img img { width: 100%; height: 240px; }
+    .mission-text { max-width: 100%; }
+    .mission-text h2 { font-size: 24px; }
+
+    /* APPROACH */
+    .approach { padding: 60px 24px; }
+    .approach h1 { font-size: 28px; margin-bottom: 36px; }
+    .cards { flex-direction: column; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .card { width: 100%; max-width: 360px; }
+    .why-cards .card { height: 280px; max-width: 360px; width: 100%; }
+
+    /* HERO 2 */
+    .hero2 { padding: 60px 24px; }
+    .hero2-container { flex-direction: column; gap: 30px; }
+    .hero2-text { max-width: 100%; }
+    .hero2-image { max-width: 100%; width: 100%; }
+    .hero2-text h1 { font-size: 2rem; }
+
+    /* WHY */
+    .why { padding: 60px 24px; }
+    .why h2 { font-size: 24px; }
+    .why-cards { flex-direction: column; align-items: center; }
+    .why-cards .card { width: 100%; max-width: 360px; height: 280px; }
+
+    /* CTA */
+    .cta { margin: 24px; padding: 50px 24px; border-radius: 16px; }
+    .cta h2 { font-size: 22px; }
+    .cta p  { font-size: 13px; }
+    .cta-buttons { flex-direction: column; align-items: center; gap: 12px; }
+    .cta-btn-primary, .cta-btn-outline { width: 100%; max-width: 260px; }
+
+    /* FOOTER */
+    .footer { padding: 50px 24px 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .footer-brand img { width: 200px; height: 140px; }
+    .footer-nav ul li, .footer-social ul li { font-size: 16px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .footer-legal { justify-content: center; }
+    .footer-logo-big span { font-size: clamp(44px, 15vw, 90px); }
+}
+
+
+/* ============================================================
+   RESPONSIVE — SMALL MOBILE max-width: 480px
+   ============================================================ */
+@media (max-width: 480px) {
+    /* HEADER */
+    .header { padding: 12px 16px; }
+    .logo img { height: 26px; }
+
+    /* HERO */
+    .hero { padding: 90px 18px 50px; }
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 12px; }
+    .btn-view, .btn-connect { font-size: 13px; }
+
+    /* ABOUT */
+    .about { padding: 50px 18px; }
+    .about-right h2 { font-size: 18px; }
+    .stat h3 { font-size: 36px; }
+
+    /* MISSION */
+    .mission { padding: 50px 18px; }
+    .mission-text h2 { font-size: 22px; }
+    .mission-block p { font-size: 13px; }
+
+    /* APPROACH */
+    .approach { padding: 50px 18px; }
+    .approach h1 { font-size: 24px; }
+    .card { max-width: 100%; }
+
+    /* HERO 2 */
+    .hero2 { padding: 50px 18px; }
+    .hero2-text h1 { font-size: 1.7rem; }
+    .hero2-text h3 { font-size: 0.9rem; }
+    .hero2-text p { font-size: 0.78rem; }
+
+    /* WHY */
+    .why { padding: 50px 18px; }
+    .why h2 { font-size: 20px; }
+
+    /* CTA */
+    .cta { margin: 16px; padding: 40px 18px; }
+    .cta h2 { font-size: 19px; }
+    .cta p { font-size: 12px; }
+
+    /* FOOTER */
+    .footer { padding: 40px 18px 16px; }
+    .footer-nav ul li, .footer-social ul li { font-size: 15px; }
+    .footer-logo-big span { font-size: clamp(36px, 14vw, 70px); }
+}
+
+
+/* ============================================================
+   RESPONSIVE — EXTRA SMALL max-width: 360px
+   ============================================================ */
+@media (max-width: 360px) {
+    .hero h1 { font-size: 28px; }
+    .hero2-text h1 { font-size: 1.5rem; }
+    .approach h1 { font-size: 22px; }
+    .cta h2 { font-size: 17px; }
+    .mission-text h2 { font-size: 20px; }
+    .about-right h2 { font-size: 16px; }
+    .stat h3 { font-size: 32px; }
+    .btn-view, .btn-connect { font-size: 12px; padding: 11px 18px; }
+}
+
+
+
+/* Footer watermark background override */
+.footer-logo-big {
+    position: relative;
+    padding: 40px 0 !important;
+
+    background: linear-gradient(
+        to top,
+        rgba(10, 15, 30, 0.9) 0%,
+        rgba(10, 15, 30, 0.6) 40%,
+        rgba(10, 15, 30, 0.2) 70%,
+        transparent 100%
+    ) !important;
+}
+
+.footer-logo-big::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(20, 30, 80, 0.25),
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+
+/* Soft dark fade behind Aizeros watermark */
+.footer-logo-big {
+    position: relative;
+    padding: 60px 0 20px !important;
+
+    background: linear-gradient(
+        to top,
+        rgba(5, 8, 20, 0.95) 0%,
+        rgba(5, 8, 20, 0.75) 35%,
+        rgba(5, 8, 20, 0.4) 60%,
+        rgba(5, 8, 20, 0.15) 80%,
+        transparent 100%
+    ) !important;
+}
+
+
+/* Exact blue glow + soft fade like design */
+.footer-logo-big {
+    position: relative;
+    padding: 100px 0 20px !important;
+    background: none !important;
+    overflow: hidden;
+}
+   
+
+/* 🔥 ULTRA SMOOTH FOOTER BLUE SHADE */
+
+.footer-section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  
+  width: 140%;
+  height: 420px;
+
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 102, 255, 0.55) 0%,
+    rgba(0, 102, 255, 0.35) 25%,
+    rgba(0, 102, 255, 0.18) 45%,
+    rgba(0, 102, 255, 0.08) 60%,
+    rgba(0, 0, 0, 0) 75%
+  );
+
+  filter: blur(70px);
+  opacity: 0.9;
+}
